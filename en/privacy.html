@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Nale Luxury Chalet</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/x-icon" href="../logo/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { gold:'#c9a96e','gold-light':'#e4c99a',charcoal:'#1a1a1a','charcoal-light':'#2a2a2a',cream:'#f5f0e8' },
+      fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] },
+    } } }
+  </script>
+  <style>
+    .policy h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; font-weight: 300; color: #f5f0e8; margin: 2.5rem 0 1rem; }
+    .policy p { color: rgba(245,240,232,0.7); font-weight: 300; line-height: 1.75; margin-bottom: 1rem; }
+    .policy a { color: #c9a96e; } .policy a:hover { text-decoration: underline; }
+    .policy code { color: #e4c99a; font-size: 0.9em; }
+  </style>
+</head>
+<body class="bg-charcoal text-cream font-sans antialiased">
+  <main class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <a href="./" class="text-xs tracking-widest uppercase text-cream/50 hover:text-gold transition-colors">← Back to home</a>
+    <h1 class="font-serif text-4xl md:text-5xl font-light mt-10 mb-3">Privacy Policy</h1>
+    <p class="text-cream/40 text-sm">Last updated: 29 November 2026</p>
+    <div class="policy">
+      <section>
+        <h2>Who we are</h2>
+        <p>This website belongs to <strong>Nale Luxury Chalet</strong>, Bratunac Municipality, Republika Srpska, Bosnia and Herzegovina. For any question about your data, contact us at <a href="mailto:naleluxury@gmail.com">naleluxury@gmail.com</a> or <a href="tel:+38765227049">+387 65 227 049</a>.</p>
+      </section>
+      <section>
+        <h2>What data we collect</h2>
+        <p>The site has no forms and no user accounts. If you contact us by email, phone, WhatsApp or Viber, we use the details you send (name, contact, dates of stay) only to reply to you and arrange your booking.</p>
+      </section>
+      <section>
+        <h2>Google Analytics</h2>
+        <p>Only if you accept it in the cookie notice, we use <strong>Google Analytics 4</strong> (via Google Tag Manager) to see how many people visit and which pages interest them. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.</p>
+<p>What is collected: pages viewed, clicks (e.g. on Airbnb or Booking), approximate location (country/city), device and browser type. Google Analytics 4 does not store your IP address. Data is kept for 14 months. Data may be transferred to the USA; Google is certified under the EU–US Data Privacy Framework.</p>
+<p>Cookies: <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>, lasting up to 2 years. The legal basis is your consent, which you can withdraw at any time with the button below or the “Cookie settings” link in the site footer.</p>
+      </section>
+      <section>
+        <h2>Third-party content</h2>
+        <p>To display the site we load a map (Google Maps), fonts (Google Fonts) and styles (Tailwind CSS CDN). When this happens your browser sends your IP address to those providers. Links to Airbnb, Booking.com, Instagram, WhatsApp and Viber take you to their services, where their own privacy policies apply.</p>
+      </section>
+      <section>
+        <h2>Your rights</h2>
+        <p>You have the right to access, correct and delete your data, to restrict processing, to object, to data portability and to withdraw consent. You can lodge a complaint with the Personal Data Protection Agency of Bosnia and Herzegovina or with the data protection authority in your own country (EU).</p>
+      </section>
+    </div>
+    <button id="cookie-reset" class="mt-8 border border-gold text-gold px-6 py-3 text-xs tracking-widest uppercase hover:bg-gold hover:text-charcoal transition-all">Change cookie settings</button>
+    <p id="cookie-reset-done" class="hidden mt-4 text-sm text-cream/60">Your choice has been reset and analytics cookies were deleted. We will ask you again on the home page.</p>
+  </main>
+  <script>
+    function naleClearGaCookies() {
+      var host = location.hostname, domains = ['', host, '.' + host.replace(/^www\./, '')];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        domains.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+    document.getElementById('cookie-reset').addEventListener('click', function () {
+      try { localStorage.removeItem('nale-consent'); } catch (e) {}
+      naleClearGaCookies();
+      document.getElementById('cookie-reset-done').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

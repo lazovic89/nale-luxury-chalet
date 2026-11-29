@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de confidentialité | Nale Luxury Chalet</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/x-icon" href="../logo/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { gold:'#c9a96e','gold-light':'#e4c99a',charcoal:'#1a1a1a','charcoal-light':'#2a2a2a',cream:'#f5f0e8' },
+      fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] },
+    } } }
+  </script>
+  <style>
+    .policy h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; font-weight: 300; color: #f5f0e8; margin: 2.5rem 0 1rem; }
+    .policy p { color: rgba(245,240,232,0.7); font-weight: 300; line-height: 1.75; margin-bottom: 1rem; }
+    .policy a { color: #c9a96e; } .policy a:hover { text-decoration: underline; }
+    .policy code { color: #e4c99a; font-size: 0.9em; }
+  </style>
+</head>
+<body class="bg-charcoal text-cream font-sans antialiased">
+  <main class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <a href="./" class="text-xs tracking-widest uppercase text-cream/50 hover:text-gold transition-colors">← Retour à l’accueil</a>
+    <h1 class="font-serif text-4xl md:text-5xl font-light mt-10 mb-3">Politique de confidentialité</h1>
+    <p class="text-cream/40 text-sm">Dernière mise à jour : 29 novembre 2026</p>
+    <div class="policy">
+      <section>
+        <h2>Qui sommes-nous</h2>
+        <p>Ce site appartient à l’hébergement <strong>Nale Luxury Chalet</strong>, municipalité de Bratunac, Republika Srpska, Bosnie-Herzégovine. Pour toute question concernant vos données, contactez-nous à <a href="mailto:naleluxury@gmail.com">naleluxury@gmail.com</a> ou au <a href="tel:+38765227049">+387 65 227 049</a>.</p>
+      </section>
+      <section>
+        <h2>Données collectées</h2>
+        <p>Le site ne comporte ni formulaire ni compte utilisateur. Si vous nous contactez par e-mail, téléphone, WhatsApp ou Viber, nous utilisons les informations transmises (nom, coordonnées, dates de séjour) uniquement pour vous répondre et organiser votre réservation.</p>
+      </section>
+      <section>
+        <h2>Google Analytics</h2>
+        <p>Uniquement si vous l’acceptez dans le bandeau cookies, nous utilisons <strong>Google Analytics 4</strong> (via Google Tag Manager) pour savoir combien de personnes visitent le site et quelles pages les intéressent. Le fournisseur est Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande.</p>
+<p>Données collectées : pages consultées, clics (par ex. vers Airbnb ou Booking), localisation approximative (pays/ville), type d’appareil et de navigateur. Google Analytics 4 ne conserve pas votre adresse IP. Les données sont conservées 14 mois. Elles peuvent être transférées aux États-Unis ; Google est certifié dans le cadre du EU-US Data Privacy Framework.</p>
+<p>Cookies : <code>_ga</code> et <code>_ga_&lt;ID&gt;</code>, durée jusqu’à 2 ans. La base légale est votre consentement (art. 6, par. 1, point a du RGPD), que vous pouvez retirer à tout moment avec le bouton ci-dessous ou le lien « Paramètres des cookies » en bas du site.</p>
+      </section>
+      <section>
+        <h2>Contenus de tiers</h2>
+        <p>Pour afficher le site, nous chargeons une carte (Google Maps), des polices (Google Fonts) et des styles (Tailwind CSS CDN). Votre navigateur transmet alors votre adresse IP à ces fournisseurs. Les liens vers Airbnb, Booking.com, Instagram, WhatsApp et Viber mènent à leurs services, soumis à leurs propres politiques de confidentialité.</p>
+      </section>
+      <section>
+        <h2>Vos droits</h2>
+        <p>Vous disposez d’un droit d’accès, de rectification et d’effacement de vos données, de limitation du traitement, d’opposition, de portabilité et de retrait du consentement. Vous pouvez introduire une réclamation auprès de l’Agence pour la protection des données personnelles de Bosnie-Herzégovine ou de l’autorité de protection des données de votre pays (UE).</p>
+      </section>
+    </div>
+    <button id="cookie-reset" class="mt-8 border border-gold text-gold px-6 py-3 text-xs tracking-widest uppercase hover:bg-gold hover:text-charcoal transition-all">Modifier les paramètres des cookies</button>
+    <p id="cookie-reset-done" class="hidden mt-4 text-sm text-cream/60">Votre choix a été réinitialisé et les cookies d’analyse ont été supprimés. Nous vous le redemanderons sur la page d’accueil.</p>
+  </main>
+  <script>
+    function naleClearGaCookies() {
+      var host = location.hostname, domains = ['', host, '.' + host.replace(/^www\./, '')];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        domains.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+    document.getElementById('cookie-reset').addEventListener('click', function () {
+      try { localStorage.removeItem('nale-consent'); } catch (e) {}
+      naleClearGaCookies();
+      document.getElementById('cookie-reset-done').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

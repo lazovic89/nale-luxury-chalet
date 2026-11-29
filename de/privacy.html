@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutzerklärung | Nale Luxury Chalet</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/x-icon" href="../logo/favicon.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { gold:'#c9a96e','gold-light':'#e4c99a',charcoal:'#1a1a1a','charcoal-light':'#2a2a2a',cream:'#f5f0e8' },
+      fontFamily: { serif:['Cormorant Garamond','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] },
+    } } }
+  </script>
+  <style>
+    .policy h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.75rem; font-weight: 300; color: #f5f0e8; margin: 2.5rem 0 1rem; }
+    .policy p { color: rgba(245,240,232,0.7); font-weight: 300; line-height: 1.75; margin-bottom: 1rem; }
+    .policy a { color: #c9a96e; } .policy a:hover { text-decoration: underline; }
+    .policy code { color: #e4c99a; font-size: 0.9em; }
+  </style>
+</head>
+<body class="bg-charcoal text-cream font-sans antialiased">
+  <main class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <a href="./" class="text-xs tracking-widest uppercase text-cream/50 hover:text-gold transition-colors">← Zurück zur Startseite</a>
+    <h1 class="font-serif text-4xl md:text-5xl font-light mt-10 mb-3">Datenschutzerklärung</h1>
+    <p class="text-cream/40 text-sm">Zuletzt aktualisiert: 29. November 2026</p>
+    <div class="policy">
+      <section>
+        <h2>Wer wir sind</h2>
+        <p>Diese Website gehört zur Unterkunft <strong>Nale Luxury Chalet</strong>, Gemeinde Bratunac, Republika Srpska, Bosnien und Herzegowina. Bei Fragen zu Ihren Daten erreichen Sie uns unter <a href="mailto:naleluxury@gmail.com">naleluxury@gmail.com</a> oder <a href="tel:+38765227049">+387 65 227 049</a>.</p>
+      </section>
+      <section>
+        <h2>Welche Daten wir erheben</h2>
+        <p>Die Website hat keine Formulare und keine Benutzerkonten. Wenn Sie uns per E-Mail, Telefon, WhatsApp oder Viber kontaktieren, verwenden wir die übermittelten Angaben (Name, Kontakt, Reisedaten) ausschließlich, um Ihnen zu antworten und Ihre Buchung abzuwickeln.</p>
+      </section>
+      <section>
+        <h2>Google Analytics</h2>
+        <p>Nur wenn Sie im Cookie-Hinweis zustimmen, verwenden wir <strong>Google Analytics 4</strong> (über Google Tag Manager), um zu sehen, wie viele Besucher wir haben und welche Seiten sie interessieren. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.</p>
+<p>Erhoben werden: aufgerufene Seiten, Klicks (z. B. auf Airbnb oder Booking), ungefährer Standort (Land/Stadt), Geräte- und Browsertyp. Google Analytics 4 speichert Ihre IP-Adresse nicht. Die Daten werden 14 Monate aufbewahrt. Eine Übermittlung in die USA ist möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
+<p>Cookies: <code>_ga</code> und <code>_ga_&lt;ID&gt;</code>, Laufzeit bis zu 2 Jahre. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit über die Schaltfläche unten oder den Link „Cookie-Einstellungen“ in der Fußzeile widerrufen können.</p>
+      </section>
+      <section>
+        <h2>Inhalte von Drittanbietern</h2>
+        <p>Zur Darstellung der Website laden wir eine Karte (Google Maps), Schriftarten (Google Fonts) und Stile (Tailwind CSS CDN). Dabei übermittelt Ihr Browser Ihre IP-Adresse an diese Anbieter. Links zu Airbnb, Booking.com, Instagram, WhatsApp und Viber führen zu deren Diensten, für die deren eigene Datenschutzerklärungen gelten.</p>
+      </section>
+      <section>
+        <h2>Ihre Rechte</h2>
+        <p>Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit und Widerruf Ihrer Einwilligung. Sie können sich bei der Agentur für den Schutz personenbezogener Daten in Bosnien und Herzegowina oder bei der Datenschutzaufsichtsbehörde Ihres Landes (EU) beschweren.</p>
+      </section>
+    </div>
+    <button id="cookie-reset" class="mt-8 border border-gold text-gold px-6 py-3 text-xs tracking-widest uppercase hover:bg-gold hover:text-charcoal transition-all">Cookie-Einstellungen ändern</button>
+    <p id="cookie-reset-done" class="hidden mt-4 text-sm text-cream/60">Ihre Auswahl wurde zurückgesetzt und die Analyse-Cookies wurden gelöscht. Auf der Startseite fragen wir Sie erneut.</p>
+  </main>
+  <script>
+    function naleClearGaCookies() {
+      var host = location.hostname, domains = ['', host, '.' + host.replace(/^www\./, '')];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        domains.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+    document.getElementById('cookie-reset').addEventListener('click', function () {
+      try { localStorage.removeItem('nale-consent'); } catch (e) {}
+      naleClearGaCookies();
+      document.getElementById('cookie-reset-done').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

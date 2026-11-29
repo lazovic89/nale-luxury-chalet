@@ -351,6 +351,7 @@
       </div>
       <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <p class="text-cream/25 text-xs">© 2026 Chalet de Luxe Nale. Tous droits réservés.</p>
+        <p class="text-cream/25 text-xs"><a href="privacy.html" class="hover:text-gold transition-colors">Politique de confidentialité</a> · <button id="cookie-settings" type="button" class="hover:text-gold transition-colors">Paramètres des cookies</button></p>
         <p class="text-cream/25 text-xs">Municipalité de Bratunac · Republika Srpska, BiH · 44.1807° N, 19.3223° E</p>
       </div>
     </div>
@@ -386,7 +387,7 @@
   <!-- Cookie consent -->
   <div id="cookie-banner" class="hidden fixed bottom-0 inset-x-0 z-[70] bg-charcoal-light/95 backdrop-blur border-t border-gold/20 px-6 py-5">
     <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-4 md:gap-8">
-      <p class="text-cream/70 text-sm font-light leading-relaxed flex-1 text-center md:text-left">Nous utilisons des cookies pour des statistiques de visite anonymes afin d'améliorer ce site. Acceptez-vous ?</p>
+      <p class="text-cream/70 text-sm font-light leading-relaxed flex-1 text-center md:text-left">Nous utilisons des cookies pour des statistiques de visite anonymes afin d'améliorer ce site. Acceptez-vous ? <a href="privacy.html" class="text-gold hover:underline">En savoir plus</a></p>
       <div class="flex gap-3 flex-shrink-0">
         <button id="cookie-decline" class="border border-cream/30 text-cream/80 px-6 py-2.5 text-xs tracking-widest uppercase hover:border-gold hover:text-gold transition-colors">Refuser</button>
         <button id="cookie-accept" class="bg-gold text-charcoal px-6 py-2.5 text-xs tracking-widest uppercase font-medium hover:bg-gold-light transition-colors">Accepter</button>
@@ -396,15 +397,27 @@
   <script>
     (function () {
       var KEY = 'nale-consent', banner = document.getElementById('cookie-banner'), saved = null;
+      function naleClearGaCookies() {
+        var host = location.hostname, domains = ['', host, '.' + host.replace(/^www\./, '')];
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (name.indexOf('_ga') !== 0) return;
+          domains.forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+          });
+        });
+      }
       try { saved = localStorage.getItem(KEY); } catch (e) {}
       if (!saved) banner.classList.remove('hidden');
       function choose(value) {
         try { localStorage.setItem(KEY, value); } catch (e) {}
-        if (value === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('consent', 'update', { analytics_storage: value });
+        if (value === 'denied') naleClearGaCookies();
         banner.classList.add('hidden');
       }
       document.getElementById('cookie-accept').addEventListener('click', function () { choose('granted'); });
       document.getElementById('cookie-decline').addEventListener('click', function () { choose('denied'); });
+      document.getElementById('cookie-settings').addEventListener('click', function () { banner.classList.remove('hidden'); });
     })();
   </script>
 </body>
